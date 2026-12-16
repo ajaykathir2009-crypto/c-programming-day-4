@@ -1,0 +1,26 @@
+
+#include <stdio.h>
+#include <string.h>
+
+int main()
+{
+    char str[100];
+    int i = 0;
+
+    printf("Enter string: ");
+    scanf("%99s", str);
+
+    // Method 1: Using strlen()
+    printf("Length using strlen() = %lu\n",
+           (unsigned long)strlen(str));
+
+    // Method 2: Without strlen()
+    while(str[i] != '\0')
+    {
+        i++;
+    }
+
+    printf("Length without strlen() = %d\n", i);
+
+    return 0;
+}
