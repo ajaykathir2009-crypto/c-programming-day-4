@@ -1,0 +1,94 @@
+
+#include <stdio.h>
+
+int main()
+{
+    int marks[50][20];
+    int students, subjects;
+    int i, j;
+    int total, maxTotal = -1;
+    int topper = 0;
+    int subjectTotal;
+    int bestSubject = 0;
+    int maxSubjectTotal = -1;
+
+    printf("Enter number of students: ");
+    scanf("%d", &students);
+
+    printf("Enter number of subjects: ");
+    scanf("%d", &subjects);
+
+    // Read student marks
+    for(i = 0; i < students; i++)
+    {
+        printf("Enter marks for Student %d:\n", i + 1);
+
+        for(j = 0; j < subjects; j++)
+        {
+            scanf("%d", &marks[i][j]);
+        }
+    }
+
+    // Calculate student total and average
+    printf("\nStudent Analysis:\n");
+
+    for(i = 0; i < students; i++)
+    {
+        total = 0;
+
+        for(j = 0; j < subjects; j++)
+        {
+            total += marks[i][j];
+        }
+
+        printf("Student %d Total = %d\n",
+               i + 1, total);
+
+        printf("Student %d Average = %.2f\n",
+               i + 1, (float)total / subjects);
+
+        if(total > maxTotal)
+        {
+            maxTotal = total;
+            topper = i + 1;
+        }
+    }
+
+    // Calculate subject total and average
+    printf("\nSubject Analysis:\n");
+
+    for(j = 0; j < subjects; j++)
+    {
+        subjectTotal = 0;
+
+        for(i = 0; i < students; i++)
+        {
+            subjectTotal += marks[i][j];
+        }
+
+        printf("Subject %d Total = %d\n",
+               j + 1, subjectTotal);
+
+        printf("Subject %d Average = %.2f\n",
+               j + 1,
+               (float)subjectTotal / students);
+
+        if(subjectTotal > maxSubjectTotal)
+        {
+            maxSubjectTotal = subjectTotal;
+            bestSubject = j + 1;
+        }
+    }
+
+    printf("\nTopper = Student %d\n", topper);
+
+    printf("Highest Total = %d\n", maxTotal);
+
+    printf("Subject with Highest Average = Subject %d\n",
+           bestSubject);
+
+    printf("Highest Subject Average = %.2f\n",
+           (float)maxSubjectTotal / students);
+
+    return 0;
+}
